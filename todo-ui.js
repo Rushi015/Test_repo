@@ -1,4 +1,27 @@
+"use client";
+
+import { useState } from "react";
+
 export default function TodoList({ prioritiesEnabled }) {
+  const [tasks, setTasks] = useState([
+    { id: 1, title: "Submit the hackathon video" },
+    { id: 2, title: "Review the pull request" },
+  ]);
+  const [inputValue, setInputValue] = useState("");
+
+  const addTask = (e) => {
+    e.preventDefault();
+    if (inputValue.trim() === "") return;
+
+    const newTask = {
+      id: Date.now(),
+      title: inputValue.trim(),
+    };
+
+    setTasks([...tasks, newTask]);
+    setInputValue("");
+  };
+
   if (prioritiesEnabled) {
     return (
       <main>
@@ -20,10 +43,19 @@ export default function TodoList({ prioritiesEnabled }) {
   return (
     <main>
       <h1>Team Tasks</h1>
+      <form onSubmit={addTask}>
+        <input
+          type="text"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          placeholder="New task title"
+        />
+        <button type="submit">Add</button>
+      </form>
       <ul>
-        <li>Submit the hackathon video</li>
-        <li>Review the pull request</li>
-        <li>Update the README</li>
+        {tasks.map((task) => (
+          <li key={task.id}>{task.title}</li>
+        ))}
       </ul>
     </main>
   );
