@@ -6,6 +6,11 @@ export default function TodoList({ prioritiesEnabled }) {
         <h2>High priority</h2>
         <ul>
           <li>Submit the hackathon video <span className="badge">High</span></li>
+          <li>Review the pull request <span className="badge">High</span></li>
+        </ul>
+        <h2>Medium priority</h2>
+        <ul>
+          <li>Update the README <span className="badge">Medium</span></li>
         </ul>
       </main>
     );
