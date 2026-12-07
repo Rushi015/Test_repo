@@ -22,6 +22,10 @@ export default function TodoList({ prioritiesEnabled }) {
     setInputValue("");
   };
 
+  const deleteTask = (id) => {
+    setTasks(tasks.filter((task) => task.id !== id));
+  };
+
   if (prioritiesEnabled) {
     return (
       <main>
@@ -54,7 +58,10 @@ export default function TodoList({ prioritiesEnabled }) {
       </form>
       <ul>
         {tasks.map((task) => (
-          <li key={task.id}>{task.title}</li>
+          <li key={task.id}>
+            {task.title}{" "}
+            <button onClick={() => deleteTask(task.id)}>Delete</button>
+          </li>
         ))}
       </ul>
     </main>
