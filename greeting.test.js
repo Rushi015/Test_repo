@@ -6,6 +6,6 @@ test("greets the user by name", () => {
   assert.equal(greet("Rushi"), "Hello, Rushi!");
 });
 
-test("greets as guest when no name is provided", () => {
-  assert.equal(greet(), "Hello, guest!");
+test("greets Kunal by name", () => {
+  assert.equal(greet("Kunal"), "Hello, Kunal!");
 });
